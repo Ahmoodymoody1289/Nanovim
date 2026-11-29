@@ -1,0 +1,47 @@
+{
+  "extensions": ["cs"],
+  "keywords": [
+    "abstract", "as", "base", "break", "case", "catch",
+    "checked", "class", "const", "continue", "default",
+    "delegate", "do", "else", "enum", "event", "explicit",
+    "extern", "finally", "fixed", "for", "foreach", "goto",
+    "if", "implicit", "in", "interface", "internal", "is",
+    "lock", "namespace", "new", "null", "operator", "out",
+    "override", "params", "private", "protected", "public",
+    "readonly", "ref", "return", "sealed", "sizeof",
+    "stackalloc", "static", "struct", "switch", "this",
+    "throw", "try", "typeof", "unchecked", "unsafe", "using",
+    "virtual", "void", "volatile", "while", "async", "await",
+    "get", "set", "add", "remove", "init", "yield", "var",
+    "dynamic", "record", "required", "with", "when"
+  ],
+  "types": [
+    "bool", "byte", "sbyte", "char", "decimal", "double",
+    "float", "int", "uint", "long", "ulong", "short",
+    "ushort", "object", "string", "nint", "nuint",
+    "DateTime", "Console", "Task", "List", "Dictionary",
+    "HashSet", "Array", "String"
+  ],
+  "booleans": [
+    "true", "false"
+  ],
+  "preprocessor": [
+    "#if", "#elif", "#else", "#endif",
+    "#define", "#undef", "#warning", "#error",
+    "#line", "#region", "#endregion", "#nullable"
+  ],
+  "operators": [
+    "+", "-", "*", "/", "%", "++", "--",
+    "=", "+=", "-=", "*=", "/=", "%=",
+    "==", "!=", "<", ">", "<=", ">=",
+    "&&", "||", "!", "&", "|", "^", "~",
+    "<<", ">>", "<<=", ">>=", "&=", "|=", "^=",
+    "??", "??=", "?.", "?[", "=>", "->",
+    ":", "?", ".", ",", ";"
+  ],
+  "line_comment": "//",
+  "block_comment": {
+    "start": "/*",
+    "end": "*/"
+  }
+}
