@@ -14,13 +14,14 @@ It started as a learning project while working through [The Rust Programming Lan
 * 📜 Scroll through larger files
 * 💾 Save manually with `Ctrl + S`
 * 💾 Automatically save when exiting
+* 🎨 Syntax highlighting for Python, Rust, C, C++, and C#
 
 ## 📦 Installation
 
 ### Prerequisites
 
-* [Rust](https://www.rust-lang.org/) 1.70 or newer
-* Linux or macOS
+* [Rust](https://www.rust-lang.org/tools/install) and Cargo
+* Linux, macOS, or Windows
 
 ### Clone the repository
 
@@ -29,23 +30,44 @@ git clone https://github.com/Ahmoodymoody1289/Nanovim.git
 cd Nanovim
 ```
 
-### Install
+### Linux and macOS
 
-If you're using the included installation script:
+Run the shell installer from the repository:
 
 ```bash
+chmod +x install.sh
 ./install.sh
 ```
 
-You can then open a file with:
+The installer builds NanoVim in release mode and copies it to `~/.local/bin/navi`.
+If your shell cannot find `navi`, add `~/.local/bin` to your `PATH`:
 
 ```bash
-nvim filename.txt
+export PATH="$HOME/.local/bin:$PATH"
 ```
+
+Put that line in `~/.bashrc` or `~/.zshrc` to keep it for future terminals.
+
+### Windows (PowerShell)
+
+Open PowerShell in the cloned repository and run:
+
+```powershell
+Set-ExecutionPolicy -Scope Process Bypass
+.\install.ps1
+```
+
+The PowerShell installer builds NanoVim in release mode and installs `navi.exe` to:
+
+```text
+%LOCALAPPDATA%\Programs\NanoVim
+```
+
+It adds that directory to your user `PATH`. Reopen existing terminals after installation.
 
 ### Run without installing
 
-You can also run NanoVim directly through Cargo:
+From the repository directory, run:
 
 ```bash
 cargo run -- filename.txt
@@ -54,13 +76,13 @@ cargo run -- filename.txt
 ## 🚀 Usage
 
 ```bash
-nvim <path/to/file>
+navi <path/to/file>
 ```
 
 For example:
 
 ```bash
-nvim ~/Documents/notes.txt
+navi ~/Documents/notes.txt
 ```
 
 ## ⌨️ Keyboard Controls
@@ -87,6 +109,20 @@ To run the editor during development:
 cargo run -- filename.txt
 ```
 
+The Cargo package is named `nanovim`; the installed command-line executable is `navi`.
+
+## 🆕 Changes
+
+### Latest update
+
+* Renamed the installed command from `nvim` to `navi` to avoid conflicting with Neovim.
+* Kept the Cargo package and compiled binary name as `nanovim`.
+* Added a cross-platform `install.sh` for Linux and macOS.
+* Added `install.ps1` for native Windows PowerShell installation.
+* Installers build the release binary and install it as `navi` (or `navi.exe` on Windows).
+* The Windows installer adds its install directory to the user's `PATH`; Linux/macOS users are shown how to add `~/.local/bin` if needed.
+* Added syntax highlighting for Python, Rust, C, C++, and C#.
+
 ## 🗺️ Roadmap
 
 NanoVim is still an early-stage project. Planned improvements may include:
@@ -107,4 +143,3 @@ The project will continue evolving as I learn more Rust.
 ## 📄 License
 
 NanoVim is licensed under the MIT License. See [`LICENSE`](LICENSE) for details.
-
