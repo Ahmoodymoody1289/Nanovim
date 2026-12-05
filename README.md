@@ -14,6 +14,12 @@ It started as a learning project while working through [The Rust Programming Lan
 * 📜 Scroll through larger files
 * 💾 Save manually with `Ctrl + S`
 * 💾 Automatically save when exiting
+* ↩ Undo and redo edits
+* 🔎 Search for text and jump between matches
+* 🔢 Toggle line numbers
+* 📂 Open another file without restarting
+* ❔ Built-in keyboard help
+* ✨ Colored title and status bars, current-line marker, and live cursor position
 * 🎨 Syntax highlighting for Python, Rust, C, C++, and C#
 
 ## 📦 Installation
@@ -87,11 +93,21 @@ navi ~/Documents/notes.txt
 
 ## ⌨️ Keyboard Controls
 
-| Key          | Action                |
-| ------------ | --------------------- |
-| `Arrow Keys` | Move / scroll         |
-| `Ctrl + S`   | Save the current file |
-| `Esc`        | Exit NanoVim          |
+| Key          | Action                                      |
+| ------------ | ------------------------------------------- |
+| `Arrow Keys` | Move / scroll                               |
+| `Ctrl + S`   | Save the current file                       |
+| `Ctrl + Z`   | Undo the last edit                           |
+| `Ctrl + Y`   | Redo the last undone edit                    |
+| `Ctrl + F`   | Search; type text and press `Enter`          |
+| `F3`         | Find the next match                          |
+| `Ctrl + O`   | Open another file (saves the current file)   |
+| `Ctrl + L`   | Toggle line numbers                          |
+| `F1`         | Show keyboard help                           |
+| `Esc`        | Exit NanoVim or cancel a prompt              |
+
+Press any key to close the help screen. If no filename is passed when starting
+NanoVim, it asks for one before opening the editor.
 
 ## 🛠️ Development
 
@@ -122,6 +138,8 @@ The Cargo package is named `nanovim`; the installed command-line executable is `
 * Installers build the release binary and install it as `navi` (or `navi.exe` on Windows).
 * The Windows installer adds its install directory to the user's `PATH`; Linux/macOS users are shown how to add `~/.local/bin` if needed.
 * Added syntax highlighting for Python, Rust, C, C++, and C#.
+* Added undo/redo, text search, toggleable line numbers, in-editor file opening,
+  and a keyboard help screen.
 
 ## 🗺️ Roadmap
 
