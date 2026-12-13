@@ -82,8 +82,7 @@ impl RustSyntax {
                     let end_length = self.block_comment.end.chars().count();
                     let comment_end = end_position + end_length;
 
-                    let comment: String =
-                        remaining.chars().take(comment_end).collect();
+                    let comment: String = remaining.chars().take(comment_end).collect();
 
                     tokens.push(Token::Comment(comment));
 

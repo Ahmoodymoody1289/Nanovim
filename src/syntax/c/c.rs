@@ -50,9 +50,7 @@ impl CSyntax {
                 let start = i;
                 i += 1;
 
-                while i < chars.len()
-                    && (chars[i].is_alphabetic() || chars[i] == '_')
-                {
+                while i < chars.len() && (chars[i].is_alphabetic() || chars[i] == '_') {
                     i += 1;
                 }
 
@@ -138,9 +136,7 @@ impl CSyntax {
 
                 i += 1;
 
-                while i < chars.len()
-                    && (chars[i].is_alphanumeric() || chars[i] == '_')
-                {
+                while i < chars.len() && (chars[i].is_alphanumeric() || chars[i] == '_') {
                     i += 1;
                 }
 
