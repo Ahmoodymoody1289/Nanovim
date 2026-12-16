@@ -67,9 +67,7 @@ impl Editor {
             redo_stack: Vec::new(),
             prompt: None,
             last_search: None,
-            status_message: String::from(
-                "Ctrl+S save | Ctrl+F find | Ctrl+O open | F1 help | Esc quit",
-            ),
+            status_message: String::from("Ctrl+S save | Ctrl+F find | Ctrl+O open | F1 help | Esc quit"),
             show_help: false,
         })
     }
@@ -157,6 +155,10 @@ impl Editor {
         Ok(())
     }
 
+    fn reset_status_message(&mut self) {
+        self.status_message = String::from("Ctrl+S save | Ctrl+F find | Ctrl+O open | F1 help | Esc quit");
+    }
+
     // Save buffer to file
     pub fn save_file(&self) -> std::io::Result<()> {
         let content = self.lines.join("\n");
@@ -164,7 +166,10 @@ impl Editor {
     }
 
     fn get_visible_lines(&self) -> usize {
-        12
+        let (_, terminal_height) =
+            crossterm::terminal::size().unwrap_or((80, 24));
+
+        (terminal_height as usize).saturating_sub(4).max(1)
     }
 
     fn ensure_cursor_visible(&mut self) {
@@ -178,8 +183,8 @@ impl Editor {
     }
 
     fn get_screen_row(&self, line_index: usize) -> u16 {
-        let relative = line_index - self.scroll_offset_y;
-        3u16 + relative as u16
+        let relative = line_index.saturating_sub(self.scroll_offset_y);
+        3u16.saturating_add(relative as u16)
     }
 
     fn get_column_offset(&self, _line_index: usize) -> u16 {
@@ -472,19 +477,9 @@ impl Editor {
             self.render_line(&self.lines[line_index])?;
         }
 
-        // Put cursor at the correct position
-        let cursor_screen_row = self.get_screen_row(self.cursor_y);
 
-        let cursor_column = self.get_column_offset(self.cursor_y)
-            + self.lines[self.cursor_y]
-                .chars()
-                .take(self.cursor_x)
-                .map(char::len_utf16)
-                .sum::<usize>() as u16;
-
-        stdout.execute(MoveTo(cursor_column, cursor_screen_row))?;
-
-        stdout.execute(MoveTo(0, 15))?;
+        let status_row = crossterm::terminal::size()?.1.saturating_sub(1);
+        stdout.execute(MoveTo(0, status_row))?;
         stdout.execute(Clear(ClearType::CurrentLine))?;
         if let Some(prompt) = &self.prompt {
             let (label, value) = match prompt {
@@ -497,7 +492,10 @@ impl Editor {
                     .on(Color::DarkBlue)
                     .white(),
             ))?;
-            stdout.execute(MoveTo((1 + label.len() + value.chars().count()) as u16, 15))?;
+            stdout.execute(MoveTo(
+                (1 + label.len() + value.chars().count()) as u16,
+                status_row,
+            ))?;
         } else {
             let position = format!(" Ln {}  Col {} ", self.cursor_y + 1, self.cursor_x + 1);
             let status_width = terminal_width.saturating_sub(position.chars().count());
@@ -512,6 +510,20 @@ impl Editor {
             stdout.execute(Print(status_bar.on(Color::DarkBlue).white()))?;
         }
 
+        // Put cursor at the correct position.
+        // Keep the cursor inside the prompt when a prompt is active.
+        if self.prompt.is_none() {
+            let cursor_screen_row = self.get_screen_row(self.cursor_y);
+
+            let cursor_column = self.get_column_offset(self.cursor_y)
+                + self.lines[self.cursor_y]
+                    .chars()
+                    .take(self.cursor_x)
+                    .map(char::len_utf16)
+                    .sum::<usize>() as u16;
+
+            stdout.execute(MoveTo(cursor_column, cursor_screen_row))?;
+        }
         stdout.execute(ResetColor)?;
         Ok(())
     }
